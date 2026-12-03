@@ -1,9 +1,14 @@
-// action: addTocard, removeFromCart
-// satte (items[], totalAmount, totalQuatity)
-// reduxcer (cartSlide)
 
-import { CartInfer } from "@/src/lib/cart/cart-type";
 import { createSlice, PayloadAction, TaskAbortError } from "@reduxjs/toolkit";
+
+type CartInfer = {
+  id: number;
+  title: string;
+  image: string;
+  price: number;
+  category: string;
+  description: string;
+};
 
 interface itemInfer extends CartInfer {
   quantity: number;

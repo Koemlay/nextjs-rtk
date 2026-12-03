@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import StoreProvider from "./StoreProvider";
 import "./globals.css";
@@ -28,9 +29,11 @@ export default function RootLayout({ children }:
        h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <StoreProvider>
-          {children}
-        </StoreProvider>
+        <Suspense fallback={null}>
+          <StoreProvider>
+            {children}
+          </StoreProvider>
+        </Suspense>
       </body>
     </html>
   );
